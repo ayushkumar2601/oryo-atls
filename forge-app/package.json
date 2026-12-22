@@ -1,0 +1,25 @@
+{
+  "name": "oryo-for-jira",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oryo for Jira (Codegeist 2026) — Project-scoped engineering memory, dead-end guard, DONE/NEXT/BROKEN handoffs, and Rovo Memory Guard agent built on Atlassian Forge.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "forge": "forge",
+    "lint": "forge lint",
+    "deploy": "forge deploy",
+    "install:jira": "forge install"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "14.2.0"
+  }
+}
