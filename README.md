@@ -37,7 +37,7 @@ Oryo is a project-scoped persistent memory and structured handoff layer built fo
 | **Jira Install Link (Judges)** | [**Install Oryo on Jira Cloud**](https://developer.atlassian.com/console/install/07e1cb33-cb77-462d-ab74-0fa984bd9767?signature=AYABeFdxqys5AG5lDmpL9JrtJqYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALTE0vuXIk3UDCs4pbAJUYL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI2cvIBg6%2BbYokjqvkEjPUdfslZolX%2FHIq4kuSWz2F%2F1%2BwCyUKPnHWhH3ZsWU9CisbMLgbaUBxhnyx6h7r%2Bas42ZBk%3D&product=jira) *(Forge app ID `07e1cb33-cb77-462d-ab74-0fa984bd9767`)* |
 | **Live landing & Docs** | [oryo.kumarayush.tech](https://oryo.kumarayush.tech) · [oryo.kumarayush.tech/docs](https://oryo.kumarayush.tech/docs) |
 | **Author** | **Ayush Kumar** ([`@ayushkumar2601`](https://github.com/ayushkumar2601)) |
-| **Demo Video (`< 5 min`)** | [Watch existing CLI & IDE walkthrough on YouTube](https://youtu.be/wI4nxGEnOBI) *(dedicated Codegeist Jira video pending upload)* |
+| **Demo Video (`< 5 min`)** | [**Watch Codegeist 2026 Demo on YouTube**](https://youtu.be/ObqbBNuRI7Y) |
 
 ---
 
@@ -751,7 +751,7 @@ oryo/
 - [x] Public **Judge Installation Link** enabled (`Sharing with anyone`, `product=jira`)
 - [x] Zero-dependency **Forge KVS** storage with one-click **Load Sample Incident**, secret blocking (`assertNoSecrets()`), and optional **Geniffy Cloud** sync
 - [x] Unit-tested (`forge-app`: `4/4` `node --test`, Python suite + Next.js frontend checks)
-- [ ] Record & upload dedicated `< 5 min` public YouTube video showing **Oryo for Jira** inside Jira Cloud + submit on Devpost before **23 Dec 2026 @ 1:30am IST**
+- [x] Record & upload dedicated `< 5 min` public YouTube video showing **Oryo for Jira** inside Jira Cloud ([`youtu.be/ObqbBNuRI7Y`](https://youtu.be/ObqbBNuRI7Y))
 
 ---
 
