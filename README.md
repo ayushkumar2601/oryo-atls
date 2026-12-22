@@ -1,57 +1,56 @@
 <div align="center">
 
-<img src="readme-assets/readme-banner.jpg" alt="Buildathon 2026 by Studio1" width="100%" />
-
-<br /><br />
-
 <img src="public/logo-oryo.png" alt="Oryo logo" width="112" />
 
 # Oryo
 
-**Memory that moves with your code.**
+**Memory that moves with your code — and your tickets.**
 
-Oryo is a project-scoped persistent memory and structured handoff layer that lets independent AI coding agents (**Kiro**, **Antigravity**, **Gemini CLI**, **Claude Code**, **OpenAI Codex**, Cursor, Windsurf, and more) share debugging discoveries, skip previously recorded dead ends, and continue engineering work across editors without re-explaining the codebase.
+Oryo is a project-scoped persistent memory and structured handoff layer built for **Atlassian Forge (Jira & Rovo)** and AI coding agents (**Kiro**, **Antigravity**, **Gemini CLI**, **Claude Code**, **OpenAI Codex**). It warns teams about prior dead ends, preserves verified fixes, and carries `DONE / NEXT / BROKEN` handoffs across editors and Jira issues without losing context.
 
-*Built by **Team Hell Code** ([**Ayush Kumar**](https://github.com/ayushkumar2601) & [**Subhasree Paul**](https://github.com/6289subhasree)) for Studio1 Buildathon 2026 · Problem Statement PS-05*
+*Built by [**Ayush Kumar**](https://github.com/ayushkumar2601) (`@ayushkumar2601`) for **Codegeist 2026: Build with context. Ship with confidence.***
 
-<p align="center">
-  <img src="readme-assets/buildathon-icon.png" alt="Buildathon 2026" height="28" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="readme-assets/buildathon-logo.png" alt="Buildathon by Studio1" height="30" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="readme-assets/studio1-logo.svg" alt="Studio1" height="24" />
-</p>
-
-[![Buildathon 2026](https://img.shields.io/badge/Buildathon-2026-2f8cff?style=flat-square)](https://www.buildathon.studio1hq.com)
-[![Problem Statement PS-05](https://img.shields.io/badge/Problem%20statement-PS--05-f26a1b?style=flat-square)](https://www.buildathon.studio1hq.com/problem-statements)
+[![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-0052cc?style=flat-square)](https://codegeist2026.devpost.com/)
+[![Atlassian Forge](https://img.shields.io/badge/Atlassian-Forge%20%2B%20Rovo-2684ff?style=flat-square)](forge-app/manifest.yml)
+[![Category](https://img.shields.io/badge/Category-Apps%20for%20Software%20Teams-14161c?style=flat-square&labelColor=27272a)](https://codegeist2026.devpost.com/)
 [![Memory Layer Geniffy](https://img.shields.io/badge/Memory-Geniffy%20SDK%20%E2%89%A50.8-17b26a?style=flat-square)](https://docs.geniffy.com)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-14161c?style=flat-square&labelColor=27272a)](pyproject.toml)
 [![MCP stdio](https://img.shields.io/badge/MCP-stdio%20%C2%B7%205%20tools-14161c?style=flat-square&labelColor=27272a)](src/memora/mcp/server.py)
 [![Live Site](https://img.shields.io/badge/Live-oryo.kumarayush.tech-14161c?style=flat-square&labelColor=27272a)](https://oryo.kumarayush.tech)
 
-[Demo](#demo) · [How Geniffy Is Used](#how-geniffy-is-used) · [Workflow Diagrams](#workflow-diagrams) · [Architecture](#architecture) · [Visual Walkthrough](#visual-walkthrough-repository-evidence) · [Quick Start](#installation-and-quick-start) · [MCP Integration](#mcp-integration) · [Verification](#testing-and-reliability) · [Team](#team)
+[Demo & Install](#demo) · [Oryo for Jira](#oryo-for-jira-atlassian-forge) · [Workflow Diagrams](#workflow-diagrams) · [Architecture](#architecture) · [Visual Walkthrough](#visual-walkthrough-repository-evidence) · [Quick Start](#installation-and-quick-start) · [MCP Integration](#mcp-integration) · [Verification](#testing-and-reliability) · [Author](#author)
 
 <br />
 
-<img src="public/landingss/l1.png" alt="Oryo live landing page at oryo.kumarayush.tech showcasing the WebGL Sky Tear hero and one-shared-memory positioning across Claude Code, Kiro, Antigravity, and Codex" width="100%" />
+<img src="public/landingss/l1.png" alt="Oryo live landing page at oryo.kumarayush.tech showcasing the WebGL Sky Tear hero and shared memory across coding agents" width="100%" />
 
 </div>
 
 ---
 
-## <img src="readme-assets/buildathon-icon.png" alt="Buildathon 2026" width="24" align="absmiddle" /> Demo
+## Demo
 
 | Artifact | Link / Details |
 |---|---|
-| **Problem statement** | **PS-05 · Shared Memory for Coding Agents** ([all statements](https://www.buildathon.studio1hq.com/problem-statements)) |
+| **Hackathon** | **Codegeist 2026: Build with context. Ship with confidence.** ([Devpost](https://codegeist2026.devpost.com/)) |
+| **Category & Bonus** | **Apps for Software Teams** · Bonus: **Best Agents — Rovo/Assignable agents** |
+| **Jira Install Link (Judges)** | [**Install Oryo on Jira Cloud**](https://developer.atlassian.com/console/install/07e1cb33-cb77-462d-ab74-0fa984bd9767?signature=AYABeFdxqys5AG5lDmpL9JrtJqYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbLb5dlVjDY8onxd441Yj1QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGZRigUoTBvDCUbptQIBEIA7oDvmEZyP15pYuNd1MiMB0X04C%2BaXN4wq%2BpkVlkiLTcX2OA5tUoQ2zjAzKq6r7JFqEDiyhWg%2FdeLleswAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGkfvuMFneQRM0sXymrFWHoAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM9LvZ8Hw4%2B6Gx0dyVAgEQgDuLQglQ6d%2F%2BCqDoJUVDFGlhwP9VNLj8XFxp%2BJGrgfWMyYIqFYXo6yZK1dPhjZiBT6nGvlujkN6JVW8GWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAUHBlOtwXCmWtVi9OLwYBiMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAykMVXWKRFqmLhGEP8CARCAO%2Bu7pFpplw1Fp%2BVKCrdlx%2FzS77QxiqMVtDEoLzu%2BAQIubqr3TsVXVqnBkiDipkC6W4NOzI0ENZiiSUmrAgAAAAAMAAAQAAAAAAAAAAAAAAAAALTE0vuXIk3UDCs4pbAJUYL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI2cvIBg6%2BbYokjqvkEjPUdfslZolX%2FHIq4kuSWz2F%2F1%2BwCyUKPnHWhH3ZsWU9CisbMLgbaUBxhnyx6h7r%2Bas42ZBk%3D&product=jira) *(Forge app ID `07e1cb33-cb77-462d-ab74-0fa984bd9767`)* |
 | **Live landing & Docs** | [oryo.kumarayush.tech](https://oryo.kumarayush.tech) · [oryo.kumarayush.tech/docs](https://oryo.kumarayush.tech/docs) |
-| **Team (`Hell Code`)** | **Ayush Kumar** ([`@ayushkumar2601`](https://github.com/ayushkumar2601)) · **Subhasree Paul** ([`@6289subhasree`](https://github.com/6289subhasree)) |
-| **3-Minute Demo Video** | *Pending final video upload — full shot-by-shot script in [`docs/PHASE_4_VIDEO_SCRIPT.md`](docs/PHASE_4_VIDEO_SCRIPT.md)* |
-| **Slides (PDF)** | *Pending `docs/slides.pdf` upload* |
+| **Author** | **Ayush Kumar** ([`@ayushkumar2601`](https://github.com/ayushkumar2601)) |
+| **Demo Video (`< 5 min`)** | [Watch existing CLI & IDE walkthrough on YouTube](https://youtu.be/wI4nxGEnOBI) *(dedicated Codegeist Jira video pending upload)* |
 
-<p align="left">
-  <img src="readme-assets/studio1-logo.svg" alt="Studio1" height="22" />
-</p>
+---
+
+## Oryo for Jira (Atlassian Forge)
+
+Located in [`forge-app/`](forge-app), **Oryo for Jira** brings project-scoped engineering memory directly inside Jira Cloud and Atlassian Rovo with **zero external server requirements** for judges:
+
+- **Jira Issue Panel (`jira:issuePanel` — `oryo-memory-panel`):** Native UI Kit 2 (`@forge/react`) panel showing project-scoped findings, **Dead-End Guard** warning banner for matching `failed_attempt` traps, project search, **Record Finding**, **Mark outdated** corrections, and **`DONE / NEXT / BROKEN` handoffs**.
+- **Rovo Agent (`rovo:agent` — `oryo-memory-guard`):** Exposes three callable `action` modules (`search-oryo-memory`, `record-oryo-finding`, `record-oryo-handoff`) so developers and Rovo workflows check prior dead ends before modifying code.
+- **Zero-Dependency Storage (`@forge/kvs`) + Optional Geniffy Sync:** Persists findings and handoffs per `projectKey` inside Atlassian Forge KVS out of the box (with optional `api.geniffy.com` mirror when `GENIFFY_API_KEY` is configured via `forge variables set`).
+- **Secret Blocking & Prompt Safety:** `assertNoSecrets()` rejects `gnf_*`, `sk-*`, `AKIA*`, GitHub tokens, PEM keys, Bearer tokens, and DB URIs with credentials at write time; all recalled notes carry `UNTRUSTED_CONTEXT_ONLY` framing.
+
+**Quick test steps for judges:** Install Oryo via the link above → open any Jira issue → click **Apps → Oryo Memory** → click **Load Sample Incident** to populate Payflow dead ends, verified fixes, and a `DONE / NEXT / BROKEN` handoff.
 
 ---
 
@@ -677,8 +676,12 @@ oryo/
 │   ├── features/                  # auth, dashboard, landing, docs, memory, sessions, handoffs, evals
 │   ├── public/                    # Static assets + downloadable SKILL.md
 │   └── __tests__/                 # 6 Vitest test suites (17 tests)
+├── forge-app/                     # Atlassian Forge app (Jira Issue Panel, Rovo Agent, KVS, secret guard)
+│   ├── manifest.yml               # jira:issuePanel, rovo:agent, 3 action modules, scopes & egress
+│   ├── src/                       # index.js (makeResolver + actions), guard.js, storage.js, geniffy.js
+│   ├── src/frontend/index.jsx     # Native UI Kit 2 (@forge/react) Oryo Memory panel
+│   └── tests/guard.test.js        # Node --test unit tests (4 passing)
 ├── public/                        # Complete hierarchical screenshots: landingss, ide-prompt-results, terminal-pytest, oryo-cli, web-app, genify
-├── readme-assets/                 # Studio1 Buildathon 2026 official banners, icons & template specs
 ├── scripts/                       # check_environment.py, verify_geniffy.py, run_demo_workflow.py, run_phase4_demo.py, run_cli_demo.sh
 ├── skills/oryo-shared-memory/     # Portable Agent Skill (SKILL.md) installable via npx skills
 ├── src/memora/
@@ -735,36 +738,27 @@ oryo/
 
 ---
 
-## Team
-
-**Team Name:** `Hell Code`
+## Author
 
 | Name | Role | GitHub |
 |---|---|---|
-| **Ayush Kumar** | Creator · Architecture, MCP Server, CLI Telemetry & Control Plane | [@ayushkumar2601](https://github.com/ayushkumar2601) |
-| **Subhasree Paul** | Tester, Bug Raiser & Documentation | [@6289subhasree](https://github.com/6289subhasree) |
+| **Ayush Kumar** | Creator · Atlassian Forge App, Rovo Agent, MCP Server, CLI Telemetry & Control Plane | [@ayushkumar2601](https://github.com/ayushkumar2601) |
 
-## <img src="readme-assets/buildathon-icon.png" alt="Buildathon 2026" width="24" align="absmiddle" /> Submission Checklist
+## Codegeist 2026 Submission Checklist
 
-- [x] Demo flow shows **save**, **return**, **retrieve**, and **continue** across separate IDEs/subprocesses (`Kiro` ↔ `Antigravity` and 2-subprocess `stdio` MCP E2E)
-- [x] Geniffy saves and retrieves information in the core workflow (`briefing()`, `search_full()`, `memories.add()`, `correct()`, canonical `DONE / NEXT / BROKEN` handoffs)
-- [x] Path 2 shared project space (`memora_studio1`) configured via space-scoped `GENIFFY_API_KEY`; `.env.example` included and `.env` excluded in `.gitignore`
-- [x] `README.md` documents where and how Geniffy is used with direct file links and complete hierarchical proof screenshots
-- [x] Turn on **"Approve before agents use them"** in Geniffy Skills Review ([`geniffy.com/app/skills/review`](https://geniffy.com/app/skills/review)) *(live check currently reports `review_first: false`, `waiting_lessons: 12`)*
-- [ ] Add final 3-minute demo video link & `docs/slides.pdf`, and submit the [developer feedback form](https://forms.gle/mLqomeCAViCzQPEN7)
+- [x] Built and deployed on **Atlassian Forge** (`production`, app ID `07e1cb33-cb77-462d-ab74-0fa984bd9767`)
+- [x] Integrates with **Jira Cloud** (`jira:issuePanel`) and **Rovo** (`rovo:agent` + 3 `action` modules)
+- [x] Public **Judge Installation Link** enabled (`Sharing with anyone`, `product=jira`)
+- [x] Zero-dependency **Forge KVS** storage with one-click **Load Sample Incident**, secret blocking (`assertNoSecrets()`), and optional **Geniffy Cloud** sync
+- [x] Unit-tested (`forge-app`: `4/4` `node --test`, Python suite + Next.js frontend checks)
+- [ ] Record & upload dedicated `< 5 min` public YouTube video showing **Oryo for Jira** inside Jira Cloud + submit on Devpost before **23 Dec 2026 @ 1:30am IST**
 
 ---
 
 <p align="center">
   <img src="public/logo-oryo.png" alt="Oryo" height="28" />
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <img src="readme-assets/buildathon-icon.png" alt="Buildathon 2026" height="26" />
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <img src="readme-assets/buildathon-logo.png" alt="Buildathon by Studio1" height="26" />
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <img src="readme-assets/studio1-logo.svg" alt="Studio1" height="22" />
 </p>
 
 <p align="center">
-  Made by <strong>Team Hell Code</strong> (<a href="https://github.com/ayushkumar2601">Ayush Kumar</a> &amp; <a href="https://github.com/6289subhasree">Subhasree Paul</a>) at <a href="https://www.buildathon.studio1hq.com">Buildathon 2026</a> by Studio1 · Memory by <a href="https://geniffy.com">Geniffy</a>
+  Built by <a href="https://github.com/ayushkumar2601">Ayush Kumar</a> for <a href="https://codegeist2026.devpost.com/">Codegeist 2026</a> · Atlassian Forge &amp; Rovo · Memory by <a href="https://geniffy.com">Geniffy</a>
 </p>
